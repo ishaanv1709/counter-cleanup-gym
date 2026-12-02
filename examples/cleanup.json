@@ -1,0 +1,433 @@
+{
+  "fixture": {
+    "seed": 10000,
+    "soil": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "wet": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "bowl": 9,
+    "spare": 0,
+    "steps": 25,
+    "family": "covered spill"
+  },
+  "trace": [
+    {
+      "action": {
+        "kind": "lift",
+        "cell": null
+      },
+      "event": "lift",
+      "reward": -0.04,
+      "observation": {
+        "soil": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "wet": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 0,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 24
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 9
+      },
+      "event": "wipe",
+      "reward": 0.32,
+      "observation": {
+        "soil": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 2,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 23
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 0
+      },
+      "event": "wipe",
+      "reward": 0.175,
+      "observation": {
+        "soil": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 3,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 22
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 1
+      },
+      "event": "wipe",
+      "reward": 0.175,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 4,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 21
+      }
+    },
+    {
+      "action": {
+        "kind": "rinse",
+        "cell": null
+      },
+      "event": "rinse",
+      "reward": -0.04,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 0,
+        "damp": 2,
+        "spare": 0,
+        "remaining": 20
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 9
+      },
+      "event": "wipe",
+      "reward": 0.07,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 19
+      }
+    },
+    {
+      "action": {
+        "kind": "dry",
+        "cell": 9
+      },
+      "event": "dry",
+      "reward": 0.03,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 18
+      }
+    },
+    {
+      "action": {
+        "kind": "dry",
+        "cell": 0
+      },
+      "event": "dry",
+      "reward": -0.005,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 17
+      }
+    },
+    {
+      "action": {
+        "kind": "finish",
+        "cell": null
+      },
+      "event": "finish",
+      "reward": 1.96,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 16
+      }
+    }
+  ],
+  "score": {
+    "success": true,
+    "residue": 0,
+    "moisture": 0,
+    "spread": 0,
+    "turns": 9
+  }
+}

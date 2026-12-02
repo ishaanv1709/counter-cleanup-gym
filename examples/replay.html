@@ -1,0 +1,474 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counter Cleanup replay</title>
+<style>
+:root{color-scheme:light}body{max-width:800px;margin:36px auto;padding:0 18px;font:16px system-ui;color:#17383b;background:#eff8f5}
+h1{margin-bottom:5px}p{line-height:1.5}main{display:grid;grid-template-columns:minmax(240px,2fr) 1fr;gap:22px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.cell{min-height:70px;border-radius:8px;border:1px solid #91c0b7;
+background:#f8ffff;display:grid;place-content:center;text-align:center;font-size:14px;color:#17383b}.soil{background:#ffd4a4}.wet{background:#c6eafe}
+.cover{background:#365a60;color:white}.selected{outline:3px solid #177f72}.cell small{opacity:.82}
+aside{background:white;border:1px solid #a5c6be;border-radius:14px;padding:12px 18px}
+button{padding:8px 12px;border:1px solid #28625c;border-radius:6px;background:white;color:#1a554f;cursor:pointer}
+input{width:100%;accent-color:#187f73}footer{font-size:14px;margin-top:24px}
+@media(max-width:600px){main{grid-template-columns:1fr}.cell{min-height:60px}}
+</style>
+<h1>Counter Cleanup replay</h1><p>Watch the hygiene rule find the spill under the bowl and dry the counter.</p>
+<main><section aria-label="Counter state"><div id="grid"></div><p><label for="turn">Replay step</label></p><input id="turn" type="range" min="0" value="0">
+<p><button id="back">Previous</button> <button id="next">Next</button></p></section>
+<aside aria-live="polite"><h2 id="action"></h2><p id="instrument"></p><p id="verifier"></p></aside></main>
+<footer>Orange means residue. Blue means moisture. The dark cell is covered by the bowl. A border marks the action target.</footer>
+<script id="payload" type="application/json">{
+  "fixture": {
+    "seed": 10000,
+    "soil": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "wet": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "bowl": 9,
+    "spare": 0,
+    "steps": 25,
+    "family": "covered spill"
+  },
+  "trace": [
+    {
+      "action": {
+        "kind": "lift",
+        "cell": null
+      },
+      "event": "lift",
+      "reward": -0.04,
+      "observation": {
+        "soil": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "wet": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 0,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 24
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 9
+      },
+      "event": "wipe",
+      "reward": 0.32,
+      "observation": {
+        "soil": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 2,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 23
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 0
+      },
+      "event": "wipe",
+      "reward": 0.175,
+      "observation": {
+        "soil": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 3,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 22
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 1
+      },
+      "event": "wipe",
+      "reward": 0.175,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 4,
+        "damp": 0,
+        "spare": 0,
+        "remaining": 21
+      }
+    },
+    {
+      "action": {
+        "kind": "rinse",
+        "cell": null
+      },
+      "event": "rinse",
+      "reward": -0.04,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 0,
+        "damp": 2,
+        "spare": 0,
+        "remaining": 20
+      }
+    },
+    {
+      "action": {
+        "kind": "wipe",
+        "cell": 9
+      },
+      "event": "wipe",
+      "reward": 0.07,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 19
+      }
+    },
+    {
+      "action": {
+        "kind": "dry",
+        "cell": 9
+      },
+      "event": "dry",
+      "reward": 0.03,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 18
+      }
+    },
+    {
+      "action": {
+        "kind": "dry",
+        "cell": 0
+      },
+      "event": "dry",
+      "reward": -0.005,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 17
+      }
+    },
+    {
+      "action": {
+        "kind": "finish",
+        "cell": null
+      },
+      "event": "finish",
+      "reward": 1.96,
+      "observation": {
+        "soil": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wet": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bowl": null,
+        "load": 1,
+        "damp": 1,
+        "spare": 0,
+        "remaining": 16
+      }
+    }
+  ],
+  "score": {
+    "success": true,
+    "residue": 0,
+    "moisture": 0,
+    "spread": 0,
+    "turns": 9
+  }
+}
+</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent);
+const get=id=>document.getElementById(id);
+const turn=get('turn');turn.max=data.trace.length;
+function render(){
+ const step=Number(turn.value), row=data.trace[step-1], base=data.fixture;
+ const obs=row?.observation||{soil:base.soil,wet:base.wet,bowl:base.bowl,load:0,damp:0,spare:base.spare,remaining:base.steps};
+ get('grid').replaceChildren(...obs.soil.map((soil,i)=>{
+   const tile=document.createElement('div');tile.className='cell';
+   const label=document.createElement('b');label.textContent='Tile '+i;
+   const values=document.createElement('small');
+   if(i===obs.bowl){tile.classList.add('cover');values.textContent='Bowl';}
+   else {values.textContent='Soil '+soil+' · Wet '+obs.wet[i];if(soil)tile.classList.add('soil');else if(obs.wet[i])tile.classList.add('wet');}
+   if(row?.action.cell===i)tile.classList.add('selected');tile.append(label,values);return tile;
+ }));
+ get('action').textContent=step?'Step '+step+' · '+row.event:'Step 0 · Start';
+ get('instrument').textContent='Cloth load '+obs.load+' · Dampness '+obs.damp+' · Spare cloths '+obs.spare+' · Turns left '+obs.remaining;
+ get('verifier').textContent=step===data.trace.length?'Final verifier: '+(data.score.success?'passed':'failed')+' · Residue '+data.score.residue+' · Wetness '+data.score.moisture:'The verifier will inspect the full counter when the episode ends.';
+ get('back').disabled=step===0;get('next').disabled=step===data.trace.length;
+}
+turn.oninput=render;get('back').onclick=()=>{turn.stepDown();render()};get('next').onclick=()=>{turn.stepUp();render()};render();
+</script></html>
