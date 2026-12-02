@@ -19,6 +19,10 @@ python -m unittest discover -s tests -v
 
 Open `examples/replay.html` in a browser to step through an actual rollout. The page runs locally without a server.
 
+## Architecture
+
+![Cleanup loop showing the counter sensors, cleaning actions, and final-state checks](docs/architecture.png)
+
 ## Environment contract
 
 | Part | What happens |
